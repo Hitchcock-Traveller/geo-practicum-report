@@ -1,0 +1,12 @@
+{
+  "required_headings": ["实验目的", "实验内容", "实验过程与结果", "实验总结"],
+  "summary_heading": "实验总结",
+  "summary_paragraphs": 3,
+  "summary_min_cjk": null,
+  "summary_max_cjk": null,
+  "banned_literals": ["→", "->", "「", "」", "—", "——", "–"],
+  "check_figure_numbers": true,
+  "check_ai_references": true,
+  "student_name": null,
+  "require_blank_around_headings": true
+}
