@@ -1,0 +1,1087 @@
+﻿E501 Line too long (116 > 88)
+  --> scripts\workflow_cli.py:10:89
+   |
+ 8 | # From skill root with existing dependencies (verified local route):
+ 9 | #   python scripts/workflow_cli.py --help
+10 | #   python scripts/workflow_cli.py init --report-dir D --report D/report.docx [--template t.docx] [--profile p.json]
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+11 | #   python scripts/workflow_cli.py resume --report-dir D
+12 | #   python scripts/workflow_cli.py status --report-dir D [--json]
+   |
+
+E501 Line too long (92 > 88)
+  --> scripts\workflow_cli.py:13:89
+   |
+11 | #   python scripts/workflow_cli.py resume --report-dir D
+12 | #   python scripts/workflow_cli.py status --report-dir D [--json]
+13 | #   python scripts/workflow_cli.py record --report-dir D --artifact key=path --evidence path
+   |                                                                                         ^^^^
+14 | #   python scripts/workflow_cli.py advance --report-dir D [--stage ID] [--na --reason ... --evidence ...]
+15 | #   python scripts/workflow_cli.py verify --report-dir D
+   |
+
+E501 Line too long (105 > 88)
+  --> scripts\workflow_cli.py:14:89
+   |
+12 | #   python scripts/workflow_cli.py status --report-dir D [--json]
+13 | #   python scripts/workflow_cli.py record --report-dir D --artifact key=path --evidence path
+14 | #   python scripts/workflow_cli.py advance --report-dir D [--stage ID] [--na --reason ... --evidence ...]
+   |                                                                                         ^^^^^^^^^^^^^^^^^
+15 | #   python scripts/workflow_cli.py verify --report-dir D
+16 | #   python scripts/workflow_cli.py reopen --report-dir D --stage ID --reason "..."
+   |
+
+E501 Line too long (112 > 88)
+  --> scripts\workflow_cli.py:17:89
+   |
+15 | #   python scripts/workflow_cli.py verify --report-dir D
+16 | #   python scripts/workflow_cli.py reopen --report-dir D --stage ID --reason "..."
+17 | # Exit codes: 0 ok (incl. CONDITIONAL delivery and resume reporting drift); 1 gate refusal; 2 input/state error.
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+18 | # 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+   |
+
+ANN401 Dynamically typed expressions (typing.Any) are disallowed in `sub`
+  --> scripts\workflow_cli.py:60:20
+   |
+60 | def _init_sub(sub: Any) -> None:
+   |                    ^^^
+61 |     pi = sub.add_parser("init", allow_abbrev=False, help="Initialize workflow state")
+62 |     pi.add_argument("--report-dir", type=Path, required=True)
+   |
+
+ANN401 Dynamically typed expressions (typing.Any) are disallowed in `sub`
+  --> scripts\workflow_cli.py:76:22
+   |
+76 | def _query_subs(sub: Any) -> None:
+   |                      ^^^
+77 |     for name, desc in (
+78 |         ("resume", "Print <=400-char receipt"),
+   |
+
+ANN401 Dynamically typed expressions (typing.Any) are disallowed in `sub`
+  --> scripts\workflow_cli.py:87:23
+   |
+87 | def _mutate_subs(sub: Any) -> None:
+   |                       ^^^
+88 |     pa = sub.add_parser("advance", allow_abbrev=False, help="Advance current stage")
+89 |     pa.add_argument("--report-dir", type=Path, required=True)
+   |
+
+E501 Line too long (90 > 88)
+   --> scripts\workflow_cli.py:120:89
+    |
+118 | def _parser() -> argparse.ArgumentParser:
+119 |     parser = argparse.ArgumentParser(
+120 |         description="Anti-drift ten-stage workflow CLI for geo/GIS/RS/surveying reports.",
+    |                                                                                         ^^
+121 |         allow_abbrev=False,
+122 |     )
+    |
+
+E501 Line too long (124 > 88)
+   --> scripts\workflow_cli.py:147:89
+    |
+145 |     )
+146 |     print(
+147 |         f"INIT_OK mode={state['mode']} current_stage={state['current_stage']} state={state_path(Path(state['report_dir']))}"
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+148 |     )
+149 |     return 0
+    |
+
+E501 Line too long (108 > 88)
+   --> scripts\workflow_cli.py:205:89
+    |
+203 |         return 0
+204 |     print(
+205 |         f"MODE: {snap['mode']}  CURRENT_STAGE: {snap['current_stage']}  VERDICT: {snap['delivery_verdict']}"
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^
+206 |     )
+207 |     print(
+    |
+
+E501 Line too long (89 > 88)
+   --> scripts\workflow_cli.py:208:89
+    |
+206 |     )
+207 |     print(
+208 |         f"DRIFT: {'YES ' + '; '.join(snap['drift']) if snap['drift_detected'] else 'NO'}"
+    |                                                                                         ^
+209 |     )
+210 |     for sid, st in snap["stage_statuses"].items():
+    |
+
+E501 Line too long (100 > 88)
+   --> scripts\workflow_cli.py:237:89
+    |
+235 |     )
+236 |     print(
+237 |         f"REOPEN_OK current_stage={state['current_stage']} frozen_cleared={state['frozen'] is None}"
+    |                                                                                         ^^^^^^^^^^^^
+238 |     )
+239 |     return 0
+    |
+
+TC003 Move standard library import `pathlib.Path` into a type-checking block
+ --> scripts\workflow_docx.py:6:21
+  |
+5 | import re
+6 | from pathlib import Path
+  |                     ^^^^
+7 | from typing import TYPE_CHECKING, Any
+8 | from zipfile import BadZipFile
+  |
+help: Move into type-checking block
+   |
+5  | import re
+   - from pathlib import Path
+6  | from typing import TYPE_CHECKING, Any
+--------------------------------------------------------------------------------
+12 | if TYPE_CHECKING:
+13 +     from pathlib import Path
+14 |     from docx.document import Document as DocumentClass
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+FBT003 Boolean positional value in function call
+   --> scripts\workflow_engine.py:118:67
+    |
+116 | ) -> None:
+117 |     if state["mode"] == "MERGE":
+118 |         merge_sources_valid(CheckContext(state, "", {}, (), defn, False))
+    |                                                                   ^^^^^
+119 |     tpl = state.get("template_path")
+120 |     if tpl:
+    |
+
+E501 Line too long (98 > 88)
+   --> scripts\workflow_engine.py:148:89
+    |
+147 | def advance_workflow(opts: dict[str, Any]) -> dict[str, Any]:
+148 |     """Advance exactly the current stage; fail closed on order, drift, evidence or gate errors."""
+    |                                                                                         ^^^^^^^^^^
+149 |     defn = load_spec()
+150 |     report_dir = Path(opts["report_dir"]).resolve()
+    |
+
+E501 Line too long (90 > 88)
+   --> scripts\workflow_engine.py:211:89
+    |
+210 | def reopen_workflow(opts: dict[str, Any]) -> dict[str, Any]:
+211 |     """Explicitly reopen a stage and all later stages with a recorded non-empty reason."""
+    |                                                                                         ^^
+212 |     defn = load_spec()
+213 |     report_dir = Path(opts["report_dir"]).resolve()
+    |
+
+E501 Line too long (92 > 88)
+  --> scripts\workflow_gates_body.py:37:89
+   |
+36 | def artifacts_exist(ctx: CheckContext) -> None:
+37 |     """Verify all required and staged artifact files exist, are non-empty, and hash them."""
+   |                                                                                         ^^^^
+38 |     stage = ctx.state["stages"][ctx.sid]
+39 |     paths = {k: Path(str(v["path"])) for k, v in stage["artifacts"].items()}
+   |
+
+E501 Line too long (89 > 88)
+   --> scripts\workflow_gates_body.py:98:89
+    |
+ 97 | def intake_record_valid(ctx: CheckContext) -> None:
+ 98 |     """Validate intake_record.json locks mode, domain, software, scope and user rules."""
+    |                                                                                         ^
+ 99 |     state = ctx.state
+100 |     prof = state["profile"]
+    |
+
+E501 Line too long (90 > 88)
+   --> scripts\workflow_gates_body.py:253:89
+    |
+252 | def promises_fulfilled(ctx: CheckContext) -> None:
+253 |     """Verify every commitment promise is fulfilled and keywords appear in body output."""
+    |                                                                                         ^^
+254 |     l_art = ctx.state["stages"][stage_id_for_check(ctx.defn, "ledger_valid")][
+255 |         "artifacts"
+    |
+
+TC001 Move application import `audit_config.AuditConfig` into a type-checking block
+  --> scripts\workflow_gates_verify.py:9:26
+   |
+ 7 | from typing import TYPE_CHECKING, Any
+ 8 |
+ 9 | from audit_config import AuditConfig
+   |                          ^^^^^^^^^^^
+10 | from workflow_docx import (
+11 |     extract_summary_blocks,
+   |
+help: Move into type-checking block
+   |
+8  |
+   - from audit_config import AuditConfig
+9  | from workflow_docx import (
+--------------------------------------------------------------------------------
+28 | if TYPE_CHECKING:
+29 +     from audit_config import AuditConfig
+30 |     from docx.document import Document as DocumentClass
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (91 > 88)
+   --> scripts\workflow_gates_verify.py:129:83
+    |
+127 |     if min_num is not None and int(m_report["numbered_paragraphs"]) < int(min_num):
+128 |         errs.append(
+129 |             f"NUMBERING_TOO_FEW: 缂栧彿娈佃惤 {m_report['numbered_paragraphs']} 灏戜簬 {min_num}"
+    |                                                                                         ^^^
+130 |         )
+131 |     return errs
+    |
+
+E501 Line too long (93 > 88)
+   --> scripts\workflow_gates_verify.py:135:89
+    |
+134 | def docx_audit_valid(ctx: CheckContext) -> None:
+135 |     """Run report_audit on actual DOCX keeping warning/error semantics plus profile gates."""
+    |                                                                                         ^^^^^
+136 |     report_path = Path(str(ctx.state["report_path"]))
+137 |     if (
+    |
+
+E501 Line too long (94 > 88)
+   --> scripts\workflow_gates_verify.py:239:89
+    |
+238 | def visual_pages_valid(ctx: CheckContext) -> None:
+239 |     """Verify rendered pages per required role, inspection records and human page evidence."""
+    |                                                                                         ^^^^^^
+240 |     report_path = Path(str(ctx.state["report_path"]))
+241 |     if not report_path.is_file() or report_path.stat().st_size == 0:
+    |
+
+RET503 Missing explicit `return` at the end of function able to return non-`None` value
+  --> scripts\workflow_init.py:51:1
+   |
+51 | / def _resolve_one_source(
+52 | |     p: Path, items: list[dict[str, Any]], defn: dict[str, Any]
+53 | | ) -> dict[str, Any]:
+54 | |     if not p.is_file() or p.stat().st_size == 0:
+55 | |         fail("MERGE_SOURCE_MISSING", f"source report missing or empty: {p}", 2)
+56 | |     digest = sha256_file(p)
+57 | |     matched = next(
+58 | |         (
+59 | |             it
+60 | |             for it in items
+61 | |             if isinstance(it, dict)
+62 | |             and it.get("path")
+63 | |             and Path(str(it["path"])).resolve() == p
+64 | |         ),
+65 | |         None,
+66 | |     )
+67 | |     if matched is not None and matched.get("sha256"):
+68 | |         accepted = matched.get("accepted") is True or matched.get("frozen") is True
+69 | |         if not accepted or str(matched["sha256"]) != digest:
+70 | |             fail(
+71 | |                 "MERGE_SOURCE_HASH_MISMATCH",
+72 | |                 f"merge_items hash/acceptance mismatch: {p.name}",
+73 | |                 2,
+74 | |             )
+75 | |         return {
+76 | |             "path": str(p),
+77 | |             "sha256": digest,
+78 | |             "basis": "explicit_frozen_or_accepted",
+79 | |         }
+80 | |     if _source_from_accepted_state(p, defn):
+81 | |         return {"path": str(p), "sha256": digest, "basis": "accepted_workflow"}
+82 | |     fail(
+83 | |         "MERGE_SOURCE_NOT_ACCEPTED",
+84 | |         f"source lacks accepted state or frozen hash: {p}",
+85 | |         2,
+86 | |     )
+   | |_____^
+help: Add explicit `return` statement
+   |
+86 |     )
+87 +     return None
+88 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (89 > 88)
+  --> scripts\workflow_init.py:92:89
+   |
+90 |     source_reports: list[Path], profile: dict[str, Any], defn: dict[str, Any]
+91 | ) -> list[dict[str, Any]]:
+92 |     """Validate each MERGE source has accepted workflow state or explicit frozen hash."""
+   |                                                                                         ^
+93 |     items = profile.get("merge_items") or []
+94 |     ordered = _ordered_source_paths(source_reports, items)
+   |
+
+E501 Line too long (93 > 88)
+   --> scripts\workflow_init.py:134:89
+    |
+133 | def init_workflow(opts: dict[str, Any]) -> dict[str, Any]:
+134 |     """Initialize a fresh per-report workflow state file; never overwrite an existing one."""
+    |                                                                                         ^^^^^
+135 |     defn = load_spec()
+136 |     report_dir = Path(opts["report_dir"]).resolve()
+    |
+
+RUF005 Consider iterable unpacking instead of concatenation
+   --> scripts\workflow_inspect.py:138:16
+    |
+136 |     art = state["stages"][del_id]["artifacts"].get("delivery_manifest")
+137 |     if not art or not Path(str(art["path"])).is_file():
+138 |         return issues + ["DELIVERED passed but delivery_manifest missing"]
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+139 |     try:
+140 |         manifest = load_json_file(Path(str(art["path"])), "MANIFEST_INVALID")
+    |
+help: Replace with iterable unpacking
+    |
+137 |     if not art or not Path(str(art["path"])).is_file():
+    -         return issues + ["DELIVERED passed but delivery_manifest missing"]
+138 +         return [*issues, "DELIVERED passed but delivery_manifest missing"]
+139 |     try:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF005 Consider iterable unpacking instead of concatenation
+   --> scripts\workflow_inspect.py:142:16
+    |
+140 |         manifest = load_json_file(Path(str(art["path"])), "MANIFEST_INVALID")
+141 |     except WorkflowError as exc:
+142 |         return issues + [f"delivery_manifest unreadable: {exc.code}"]
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+143 |     if manifest.get("verdict") != verdict:
+144 |         issues.append("manifest verdict differs from state delivery_verdict")
+    |
+help: Replace with iterable unpacking
+    |
+141 |     except WorkflowError as exc:
+    -         return issues + [f"delivery_manifest unreadable: {exc.code}"]
+142 +         return [*issues, f"delivery_manifest unreadable: {exc.code}"]
+143 |     if manifest.get("verdict") != verdict:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (96 > 88)
+   --> scripts\workflow_inspect.py:159:89
+    |
+158 | def verify_state(report_dir: Path) -> list[str]:
+159 |     """Return integrity/gate issues from disk; raises WorkflowError on corrupt/version state."""
+    |                                                                                         ^^^^^^^^
+160 |     defn = load_spec()
+161 |     state = load_state(report_dir, defn)
+    |
+
+E501 Line too long (100 > 88)
+   --> scripts\workflow_inspect.py:227:76
+    |
+225 |     receipt = (
+226 |         f"褰撳墠闃舵: {head}\n婕傜Щ: {drift_txt}\n涓嬩竴姝ュ敮涓€鍔ㄤ綔: {next_action}\n"
+227 |         f"绂佽秺闂搁棬: {gates}\n蹇呴渶浜х墿: {','.join(req_list) if req_list else '鏃狅紙宸茬敓鎴愪氦浠樻竻鍗曪級'}"
+    |                                                                                          ^^^^^^^^^^^
+228 |     ).strip()
+229 |     if len(receipt) > RECEIPT_LIMIT:
+    |
+
+E501 Line too long (98 > 88)
+   --> scripts\workflow_inspect.py:231:76
+    |
+229 |     if len(receipt) > RECEIPT_LIMIT:
+230 |         receipt = (
+231 |             f"褰撳墠闃舵: {head.split(' | ')[0]} 婕傜Щ: {drift_txt}\n涓嬩竴姝ュ敮涓€鍔ㄤ綔: {next_action}\n"
+    |                                                                                         ^^^^^^^^^^
+232 |             f"绂佽秺闂搁棬: 椤哄簭闂ㄤ笌寮哄埗闃舵\n蹇呴渶浜х墿: {','.join(req_list)}"
+233 |         ).strip()
+    |
+
+E501 Line too long (89 > 88)
+   --> scripts\workflow_profile.py:116:89
+    |
+115 | def effective_audit_config(state: dict[str, Any]) -> AuditConfig:
+116 |     """Build AuditConfig from profile, measured template baseline and legacy defaults."""
+    |                                                                                         ^
+117 |     p = state["profile"]
+118 |     b = state.get("baseline") or {}
+    |
+
+ANN401 Dynamically typed expressions (typing.Any) are disallowed in `**over`
+  --> tests\test_workflow_cli.py:38:66
+   |
+37 | def advance_cli(
+38 |     state: dict[str, Any], work: Path, case: DomainCase, **over: Any
+   |                                                                  ^^^
+39 | ) -> subprocess.CompletedProcess[str]:
+40 |     opts = stage_kwargs(state, work, case)
+   |
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_cli.py:62:5
+   |
+60 |   def test_cli_help_and_init_resume_status_verify(tmp_path: Path) -> None:
+61 |       help_res = run_cli("--help")
+62 | /     assert (
+63 | |         help_res.returncode == 0
+64 | |         and "init" in help_res.stdout
+65 | |         and "resume" in help_res.stdout
+66 | |     )
+   | |_____^
+67 |
+68 |       case = DOMAIN_CASES[2]
+   |
+help: Break down assertion into multiple parts
+   |
+64 |         and "init" in help_res.stdout
+   -         and "resume" in help_res.stdout
+65 |     )
+66 +     assert (
+67 +         "resume" in help_res.stdout
+68 +     )
+69 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_cli.py:98:5
+    |
+ 96 |     r1 = run_cli("resume", "--report-dir", str(rdir))
+ 97 |     r2 = run_cli("resume", "--report-dir", str(rdir))
+ 98 |     assert r1.returncode == 0 and r2.returncode == 0
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 99 |     assert r1.stdout == r2.stdout
+100 |     assert len(r1.stdout.strip()) <= 400 and len(r1.stdout) <= 400
+    |
+help: Break down assertion into multiple parts
+    |
+97  |     r2 = run_cli("resume", "--report-dir", str(rdir))
+    -     assert r1.returncode == 0 and r2.returncode == 0
+98  +     assert r1.returncode == 0
+99  +     assert r2.returncode == 0
+100 |     assert r1.stdout == r2.stdout
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_cli.py:100:5
+    |
+ 98 |     assert r1.returncode == 0 and r2.returncode == 0
+ 99 |     assert r1.stdout == r2.stdout
+100 |     assert len(r1.stdout.strip()) <= 400 and len(r1.stdout) <= 400
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+101 |     for label in ("褰撳墠闃舵", "婕傜Щ", "涓嬩竴姝?, "绂佽秺", "蹇呴渶浜х墿"):
+102 |         assert label in r1.stdout
+    |
+help: Break down assertion into multiple parts
+    |
+99  |     assert r1.stdout == r2.stdout
+    -     assert len(r1.stdout.strip()) <= 400 and len(r1.stdout) <= 400
+100 +     assert len(r1.stdout.strip()) <= 400
+101 +     assert len(r1.stdout) <= 400
+102 |     for label in ("褰撳墠闃舵", "婕傜Щ", "涓嬩竴姝?, "绂佽秺", "蹇呴渶浜х墿"):
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_cli.py:105:5
+    |
+104 |       st = run_cli("status", "--report-dir", str(rdir), "--json")
+105 | /     assert (
+106 | |         st.returncode == 0
+107 | |         and json.loads(st.stdout)["current_stage"] == "INTAKE_CONTRACT"
+108 | |     )
+    | |_____^
+109 |       assert run_cli("verify", "--report-dir", str(rdir)).returncode == 0
+    |
+help: Break down assertion into multiple parts
+    |
+106 |         st.returncode == 0
+    -         and json.loads(st.stdout)["current_stage"] == "INTAKE_CONTRACT"
+107 |     )
+108 +     assert (
+109 +         json.loads(st.stdout)["current_stage"] == "INTAKE_CONTRACT"
+110 +     )
+111 |     assert run_cli("verify", "--report-dir", str(rdir)).returncode == 0
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (101 > 88)
+   --> tests\test_workflow_cli.py:144:89
+    |
+142 |     rdir, work = tmp_path / "cli2", tmp_path / "cli2_work"
+143 |     default_init(rdir, work, case)
+144 |     # Advance stages 1..7 via in-process valid payloads, then drive CLI resume/advance/verify/reopen.
+    |                                                                                         ^^^^^^^^^^^^^
+145 |     state = load_now(rdir)
+146 |     while state["current_stage"] != "DOCX_AUDIT":
+    |
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_cli.py:154:5
+    |
+153 |     rj = run_cli("resume", "--report-dir", str(rdir))
+154 |     assert rj.returncode == 0 and "婕傜Щ" in rj.stdout
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+155 |     rj2 = run_cli("resume", "--report-dir", str(rdir))
+156 |     assert rj.stdout == rj2.stdout
+    |
+help: Break down assertion into multiple parts
+    |
+153 |     rj = run_cli("resume", "--report-dir", str(rdir))
+    -     assert rj.returncode == 0 and "婕傜Щ" in rj.stdout
+154 +     assert rj.returncode == 0
+155 +     assert "婕傜Щ" in rj.stdout
+156 |     rj2 = run_cli("resume", "--report-dir", str(rdir))
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (99 > 88)
+   --> tests\test_workflow_cli.py:172:89
+    |
+170 |     assert load_now(rdir)["frozen"] is None
+171 |
+172 |     # Corrupt state file: resume/status/advance/verify all exit non-zero cleanly without traceback.
+    |                                                                                         ^^^^^^^^^^^
+173 |     sp = rdir / ".geo-report" / "workflow.json"
+174 |     sp.write_text("{bad", encoding="utf-8")
+    |
+
+E501 Line too long (99 > 88)
+   --> tests\test_workflow_domains.py:121:89
+    |
+119 |     work = tmp_path / "wi"
+120 |     tpl = make_template(case, work)
+121 |     # Student name in target filename is caught at audit, and unknown profile key rejected at init.
+    |                                                                                         ^^^^^^^^^^^
+122 |     with pytest.raises(WorkflowError):
+123 |         init_workflow(
+    |
+
+RUF005 Consider iterable unpacking instead of concatenation
+   --> tests\test_workflow_domains.py:163:15
+    |
+162 |   def test_core_scripts_have_no_forbidden_software_or_exp1_hardcoding() -> None:
+163 |       targets = sorted((SKILL_ROOT / "scripts").glob("workflow*.py")) + [
+    |  _______________^
+164 | |         SKILL_ROOT / "references" / "workflow.v1.json"
+165 | |     ]
+    | |_____^
+166 |       assert len(targets) >= 8  # Core workflow modules + single-source JSON exist.
+167 |       for path in targets:
+    |
+help: Replace with iterable unpacking
+    |
+162 | def test_core_scripts_have_no_forbidden_software_or_exp1_hardcoding() -> None:
+    -     targets = sorted((SKILL_ROOT / "scripts").glob("workflow*.py")) + [
+    -         SKILL_ROOT / "references" / "workflow.v1.json"
+    -     ]
+163 +     targets = [*sorted((SKILL_ROOT / "scripts").glob("workflow*.py")), SKILL_ROOT / "references" / "workflow.v1.json"]
+164 |     assert len(targets) >= 8  # Core workflow modules + single-source JSON exist.
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E402 Module level import not at top of file
+  --> tests\test_workflow_drift.py:27:1
+   |
+25 |   from workflow_engine import advance_workflow, record_workflow, reopen_workflow  # noqa: E402
+26 |   from workflow_inspect import resume_info, status_snapshot, verify_state  # noqa: E402
+27 | / from workflow_spec import (
+28 | |     SPEC_PATH,
+29 | |     WorkflowError,
+30 | |     load_spec,
+31 | |     state_path,
+32 | | )
+   | |_^
+33 |   from workflow_stages import advance_until, default_init, load_now, stage_kwargs  # noqa: E402
+   |
+help: Move module level imports to top of file
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_drift.py:48:5
+   |
+46 |     text, info = resume_info(rdir)
+47 |     assert info["drift_detected"] is True
+48 |     assert "婕傜Щ" in text and info["receipt_chars"] <= 400
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+49 |
+50 |     with pytest.raises(WorkflowError) as exc_info:
+   |
+help: Break down assertion into multiple parts
+   |
+47 |     assert info["drift_detected"] is True
+   -     assert "婕傜Щ" in text and info["receipt_chars"] <= 400
+48 +     assert "婕傜Щ" in text
+49 +     assert info["receipt_chars"] <= 400
+50 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_drift.py:59:5
+   |
+57 |     assert rolled["stages"]["EVIDENCE_LEDGER"]["status"] == "passed"
+58 |     done = advance_until(rdir, work, case)
+59 |     assert done["current_stage"] is None and done["delivery_verdict"] == "PASS"
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Break down assertion into multiple parts
+   |
+58 |     done = advance_until(rdir, work, case)
+   -     assert done["current_stage"] is None and done["delivery_verdict"] == "PASS"
+59 +     assert done["current_stage"] is None
+60 +     assert done["delivery_verdict"] == "PASS"
+61 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_drift.py:78:5
+   |
+77 |     text, info = resume_info(rdir)
+78 |     assert info["drift_detected"] is True and "婕傜Щ" in text
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+79 |     assert status_snapshot(rdir)["drift_detected"] is True
+80 |     assert verify_state(rdir) != []
+   |
+help: Break down assertion into multiple parts
+   |
+77 |     text, info = resume_info(rdir)
+   -     assert info["drift_detected"] is True and "婕傜Щ" in text
+78 +     assert info["drift_detected"] is True
+79 +     assert "婕傜Щ" in text
+80 |     assert status_snapshot(rdir)["drift_detected"] is True
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_drift.py:100:5
+    |
+ 98 |           }
+ 99 |       )
+100 | /     assert (
+101 | |         reopened2["frozen"] is None and reopened2["current_stage"] == "SUMMARY_FROZEN"
+102 | |     )
+    | |_____^
+103 |       make_report(case, work)
+104 |       done = advance_until(rdir, work, case)
+    |
+help: Break down assertion into multiple parts
+    |
+100 |     assert (
+    -         reopened2["frozen"] is None and reopened2["current_stage"] == "SUMMARY_FROZEN"
+101 +         reopened2["frozen"] is None
+102 +     )
+103 +     assert (
+104 +         reopened2["current_stage"] == "SUMMARY_FROZEN"
+105 |     )
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_drift.py:105:5
+    |
+103 |     make_report(case, work)
+104 |     done = advance_until(rdir, work, case)
+105 |     assert done["current_stage"] is None and done["delivery_verdict"] == "PASS"
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+106 |
+107 |     user_file = Path(done["frozen"]["user_text_path"])
+    |
+help: Break down assertion into multiple parts
+    |
+104 |     done = advance_until(rdir, work, case)
+    -     assert done["current_stage"] is None and done["delivery_verdict"] == "PASS"
+105 +     assert done["current_stage"] is None
+106 +     assert done["delivery_verdict"] == "PASS"
+107 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_drift.py:148:9
+    |
+146 |         with pytest.raises(WorkflowError) as exc_info:
+147 |             load_now(rdir)
+148 |         assert exc_info.value.code == code and exc_info.value.exit_code != 0
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+149 |     sp.write_bytes(good_bytes)
+    |
+help: Break down assertion into multiple parts
+    |
+147 |             load_now(rdir)
+    -         assert exc_info.value.code == code and exc_info.value.exit_code != 0
+148 +         assert exc_info.value.code == code
+149 +         assert exc_info.value.exit_code != 0
+150 |     sp.write_bytes(good_bytes)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_drift.py:198:5
+    |
+197 |     text1, info1 = resume_info(rdir)
+198 |     assert info1["receipt_chars"] <= 400 and len(text1) <= 400
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+199 |     assert status_snapshot(rdir)["current_stage"] == load_now(rdir)["current_stage"]
+200 |     assert verify_state(rdir) == []
+    |
+help: Break down assertion into multiple parts
+    |
+197 |     text1, info1 = resume_info(rdir)
+    -     assert info1["receipt_chars"] <= 400 and len(text1) <= 400
+198 +     assert info1["receipt_chars"] <= 400
+199 +     assert len(text1) <= 400
+200 |     assert status_snapshot(rdir)["current_stage"] == load_now(rdir)["current_stage"]
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_drift.py:220:5
+    |
+218 |         for _ in range(2)
+219 |     ]
+220 |     assert runs[0].returncode == 0 and runs[1].returncode == 0
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+221 |     assert runs[0].stdout.strip() == text1 == runs[1].stdout.strip()
+222 |     assert sp.read_bytes() == state_bytes
+    |
+help: Break down assertion into multiple parts
+    |
+219 |     ]
+    -     assert runs[0].returncode == 0 and runs[1].returncode == 0
+220 +     assert runs[0].returncode == 0
+221 +     assert runs[1].returncode == 0
+222 |     assert runs[0].stdout.strip() == text1 == runs[1].stdout.strip()
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_drift.py:228:5
+    |
+226 |     with pytest.raises(WorkflowError):
+227 |         advance_workflow({"report_dir": rdir, "stage": "DELIVERED"})
+228 |     assert rep.read_bytes() == rep_bytes and rep.stat().st_mtime_ns == rep_mtime
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Break down assertion into multiple parts
+    |
+227 |         advance_workflow({"report_dir": rdir, "stage": "DELIVERED"})
+    -     assert rep.read_bytes() == rep_bytes and rep.stat().st_mtime_ns == rep_mtime
+228 +     assert rep.read_bytes() == rep_bytes
+229 +     assert rep.stat().st_mtime_ns == rep_mtime
+230 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_drift.py:266:5
+    |
+264 |     assert manifest["verdict"] == "CONDITIONAL"
+265 |     assert "鐗堝紡/绡囧箙寰呯敤鎴风‘璁? in manifest["unresolved_items"]
+266 |     assert SPEC_PATH.is_file() and load_spec()["schema_version"] == 1
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Break down assertion into multiple parts
+    |
+265 |     assert "鐗堝紡/绡囧箙寰呯敤鎴风‘璁? in manifest["unresolved_items"]
+    -     assert SPEC_PATH.is_file() and load_spec()["schema_version"] == 1
+266 +     assert SPEC_PATH.is_file()
+267 +     assert load_spec()["schema_version"] == 1
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+ANN401 Dynamically typed expressions (typing.Any) are disallowed in `**over`
+  --> tests\test_workflow_gates.py:33:66
+   |
+32 | def _adv(
+33 |     state: dict[str, Any], work: Path, case: DomainCase, **over: Any
+   |                                                                  ^^^
+34 | ) -> dict[str, Any]:
+35 |     opts = stage_kwargs(state, work, case)
+   |
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_gates.py:45:9
+   |
+43 |     assert [s["order"] for s in defn["stages"]] == list(range(1, 11))
+44 |     for stage in defn["stages"]:
+45 |         assert stage["goal"] and stage["pass_conditions"] and stage["source_basis"]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+46 |         assert isinstance(stage["required_inputs"], list) and stage["required_inputs"]
+47 |         assert isinstance(stage["required_outputs"], list)
+   |
+help: Break down assertion into multiple parts
+   |
+44 |     for stage in defn["stages"]:
+   -         assert stage["goal"] and stage["pass_conditions"] and stage["source_basis"]
+45 +         assert stage["goal"] and stage["pass_conditions"]
+46 +         assert stage["source_basis"]
+47 |         assert isinstance(stage["required_inputs"], list) and stage["required_inputs"]
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_gates.py:46:9
+   |
+44 |     for stage in defn["stages"]:
+45 |         assert stage["goal"] and stage["pass_conditions"] and stage["source_basis"]
+46 |         assert isinstance(stage["required_inputs"], list) and stage["required_inputs"]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+47 |         assert isinstance(stage["required_outputs"], list)
+48 |         assert isinstance(stage["na_condition"], str) and stage["na_condition"]
+   |
+help: Break down assertion into multiple parts
+   |
+45 |         assert stage["goal"] and stage["pass_conditions"] and stage["source_basis"]
+   -         assert isinstance(stage["required_inputs"], list) and stage["required_inputs"]
+46 +         assert isinstance(stage["required_inputs"], list)
+47 +         assert stage["required_inputs"]
+48 |         assert isinstance(stage["required_outputs"], list)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_gates.py:48:9
+   |
+46 |         assert isinstance(stage["required_inputs"], list) and stage["required_inputs"]
+47 |         assert isinstance(stage["required_outputs"], list)
+48 |         assert isinstance(stage["na_condition"], str) and stage["na_condition"]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+49 |         assert isinstance(stage["machine_checks"], list) and stage["machine_checks"]
+50 |     modes = defn["modes"]
+   |
+help: Break down assertion into multiple parts
+   |
+47 |         assert isinstance(stage["required_outputs"], list)
+   -         assert isinstance(stage["na_condition"], str) and stage["na_condition"]
+48 +         assert isinstance(stage["na_condition"], str)
+49 +         assert stage["na_condition"]
+50 |         assert isinstance(stage["machine_checks"], list) and stage["machine_checks"]
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_gates.py:49:9
+   |
+47 |         assert isinstance(stage["required_outputs"], list)
+48 |         assert isinstance(stage["na_condition"], str) and stage["na_condition"]
+49 |         assert isinstance(stage["machine_checks"], list) and stage["machine_checks"]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+50 |     modes = defn["modes"]
+51 |     assert set(modes) == {"DRAFT", "REVIEW", "FINALIZE", "MERGE"}
+   |
+help: Break down assertion into multiple parts
+   |
+48 |         assert isinstance(stage["na_condition"], str) and stage["na_condition"]
+   -         assert isinstance(stage["machine_checks"], list) and stage["machine_checks"]
+49 +         assert isinstance(stage["machine_checks"], list)
+50 +         assert stage["machine_checks"]
+51 |     modes = defn["modes"]
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+  --> tests\test_workflow_modes.py:85:5
+   |
+83 |     )
+84 |     done = advance_until(fin_dir, fin_work, case)
+85 |     assert done["current_stage"] is None and done["delivery_verdict"] == "PASS"
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+86 |     assert verify_state(fin_dir) == []
+   |
+help: Break down assertion into multiple parts
+   |
+84 |     done = advance_until(fin_dir, fin_work, case)
+   -     assert done["current_stage"] is None and done["delivery_verdict"] == "PASS"
+85 +     assert done["current_stage"] is None
+86 +     assert done["delivery_verdict"] == "PASS"
+87 |     assert verify_state(fin_dir) == []
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (93 > 88)
+   --> tests\test_workflow_modes.py:104:89
+    |
+102 |     advance_until(rdir, work, case, "EVIDENCE_LEDGER")
+103 |     note = write_json(work / "n.json", {"ok": True})
+104 |     # State has no frozen hash (init sets frozen from report) or missing acceptance -> fails.
+    |                                                                                         ^^^^^
+105 |     st = load_now(rdir)
+106 |     st_file = rdir / ".geo-report" / "workflow.json"
+    |
+
+C416 Unnecessary list comprehension (rewrite using `list()`)
+   --> tests\test_workflow_modes.py:211:30
+    |
+209 |         "filename_regex": None,
+210 |         "summary_heading": c1.summary_raw.split("銆?)[-1],
+211 |         "required_headings": [h for h in ("瀹炶浠诲姟", "鎴愭灉涓庢楠?)],
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+212 |         "min_numbered_paragraphs": None,
+213 |         "min_total_cjk": None,
+    |
+help: Rewrite using `list()`
+    |
+210 |         "summary_heading": c1.summary_raw.split("銆?)[-1],
+    -         "required_headings": [h for h in ("瀹炶浠诲姟", "鎴愭灉涓庢楠?)],
+211 +         "required_headings": list(("瀹炶浠诲姟", "鎴愭灉涓庢楠?)),
+212 |         "min_numbered_paragraphs": None,
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests\test_workflow_modes.py:253:5
+    |
+251 |     src2.write_bytes(original_src2)
+252 |     done = advance_until(merge_dir, merge_work, c1)
+253 |     assert done["current_stage"] is None and done["delivery_verdict"] == "PASS"
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+254 |     assert verify_state(merge_dir) == []
+    |
+help: Break down assertion into multiple parts
+    |
+252 |     done = advance_until(merge_dir, merge_work, c1)
+    -     assert done["current_stage"] is None and done["delivery_verdict"] == "PASS"
+253 +     assert done["current_stage"] is None
+254 +     assert done["delivery_verdict"] == "PASS"
+255 |     assert verify_state(merge_dir) == []
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FBT003 Boolean positional value in function call
+  --> tests\workflow_fixtures.py:71:9
+   |
+69 |         120,
+70 |         ("鈫?, "銆?, "銆?),
+71 |         False,
+   |         ^^^^^
+72 |         True,
+73 |         "寮犱笁鐢?,
+   |
+
+FBT003 Boolean positional value in function call
+  --> tests\workflow_fixtures.py:72:9
+   |
+70 |         ("鈫?, "銆?, "銆?),
+71 |         False,
+72 |         True,
+   |         ^^^^
+73 |         "寮犱笁鐢?,
+74 |         "姘翠綋鍙嶆紨鎶ュ憡.docx",
+   |
+
+FBT003 Boolean positional value in function call
+  --> tests\workflow_fixtures.py:81:9
+   |
+79 |         1100000,
+80 |         None,
+81 |         True,
+   |         ^^^^
+82 |     ),
+83 |     DomainCase(
+   |
+
+FBT003 Boolean positional value in function call
+  --> tests\workflow_fixtures.py:95:9
+   |
+93 |         130,
+94 |         ("->", "鈥?),
+95 |         True,
+   |         ^^^^
+96 |         False,
+97 |         "鏉庡洓涔?,
+   |
+
+FBT003 Boolean positional value in function call
+  --> tests\workflow_fixtures.py:96:9
+   |
+94 |         ("->", "鈥?),
+95 |         True,
+96 |         False,
+   |         ^^^^^
+97 |         "鏉庡洓涔?,
+98 |         "璺綉鍙揪鎬у疄璁?docx",
+   |
+
+FBT003 Boolean positional value in function call
+   --> tests\workflow_fixtures.py:105:9
+    |
+103 |         2100000,
+104 |         None,
+105 |         False,
+    |         ^^^^^
+106 |     ),
+107 |     DomainCase(
+    |
+
+FBT003 Boolean positional value in function call
+   --> tests\workflow_fixtures.py:119:9
+    |
+117 |         140,
+118 |         ("鈫?, "鈥?, "鈥?),
+119 |         True,
+    |         ^^^^
+120 |         True,
+121 |         "鐜嬩簲涓?,
+    |
+
+FBT003 Boolean positional value in function call
+   --> tests\workflow_fixtures.py:120:9
+    |
+118 |         ("鈫?, "鈥?, "鈥?),
+119 |         True,
+120 |         True,
+    |         ^^^^
+121 |         "鐜嬩簲涓?,
+122 |         "瀵肩嚎娴嬮噺瀹炰範_绗笁缁?docx",
+    |
+
+FBT003 Boolean positional value in function call
+   --> tests\workflow_fixtures.py:129:9
+    |
+127 |         3100000,
+128 |         2,
+129 |         False,
+    |         ^^^^^
+130 |     ),
+131 | )
+    |
+
+E501 Line too long (94 > 88)
+   --> tests\workflow_fixtures.py:195:89
+    |
+193 |         f"<w:p {nsdecls('w')}>"
+194 |         '<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+195 |         '<w:r><w:instrText xml:space="preserve">TOC \\o "1-3" \\h \\z \\u</w:instrText></w:r>'
+    |                                                                                         ^^^^^^
+196 |         '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+197 |         '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'
+    |
+
+TC003 Move standard library import `collections.abc.Callable` into a type-checking block
+ --> tests\workflow_stages.py:6:29
+  |
+5 | import sys
+6 | from collections.abc import Callable
+  |                             ^^^^^^^^
+7 | from pathlib import Path
+8 | from typing import Any, Final
+  |
+help: Move into type-checking block
+   |
+5  | import sys
+   - from collections.abc import Callable
+6  | from pathlib import Path
+   - from typing import Any, Final
+7  + from typing import Any, Final, TYPE_CHECKING
+8  |
+--------------------------------------------------------------------------------
+27 |
+28 + if TYPE_CHECKING:
+29 +     from collections.abc import Callable
+30 +
+31 | __all__ = [
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 73 errors.
+29 unsafe fixes available with `--fix --unsafe-fixes`.
+

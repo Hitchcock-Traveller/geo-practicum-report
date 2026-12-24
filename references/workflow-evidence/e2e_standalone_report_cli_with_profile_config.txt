@@ -1,0 +1,6 @@
+Standalone report_cli with default example config intentionally uses default headings -> exit non-zero on custom-heading report (expected).
+Standalone report_cli with matching profile-derived config (C:\Users\rog\AppData\Local\Temp\opencode\geo_wf_e2e_live\run_1798105045\work\matching_audit_config.json):
+COMMAND: python scripts/report_cli.py C:\Users\rog\AppData\Local\Temp\opencode\geo_wf_e2e_live\run_1798105045\report_dir\野外综合实训报告.docx --config C:\Users\rog\AppData\Local\Temp\opencode\geo_wf_e2e_live\run_1798105045\work\matching_audit_config.json
+EXIT: 0
+METRICS: ReportMetrics(total_cjk=297, summary_cjk=111, summary_paragraphs=2, figures=2)
+

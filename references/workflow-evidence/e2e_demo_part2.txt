@@ -1,0 +1,20 @@
+FROZEN_REPORT_TAMPER resume rc=0
+当前阶段: DOCX_AUDIT (8/10) | 模式: DRAFT
+漂移: 是(FROZEN_REPORT_CHANGED)
+下一步唯一动作: 先显式 reopen 漂移相关阶段（当前禁推进）
+禁越闸门: 实际DOCX审计硬错误禁过门; 十阶段全强制禁跳级/n/a
+必需产物: report_docx
+
+FROZEN_REPORT_TAMPER advance rc=1 err=ERROR DRIFT_FROZEN: FROZEN_REPORT_CHANGED: 冻结后报告文件哈希变化; FROZEN_SUMMARY_CHANGED: 报告内总结文本与冻结总结不一致（已阻断，须显式 reopen）
+
+FROZEN_REPORT_TAMPER verify rc=1
+
+TWO_FRESH_RESUME_IDENTICAL=True len=152
+
+REOPEN rc=0 out=REOPEN_OK stage=SUMMARY_FROZEN frozen_cleared=True
+
+RE_ADVANCE SUMMARY_FROZEN rc=0 out=ADVANCE_OK current_stage=DOCX_AUDIT err=
+
+RE_ADVANCE DOCX_AUDIT rc=0 out=ADVANCE_OK current_stage=VISUAL_PAGE_VERIFY err=
+
+OFFICECLI_PAGE_PROBE={"1": {"exit_code": 0, "png_exists": true, "size": 159330}, "2": {"exit_code": 1, "png_exists": false, "size": 0}} existing_pages=[1]

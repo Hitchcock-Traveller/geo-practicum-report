@@ -1,0 +1,9 @@
+COMMAND: C:\Users\rog\AppData\Local\Programs\Python\Python312\python.exe -c import importlib.util, shutil; print('python-docx', bool(importlib.util.find_spec('docx'))); print('officecli', shutil.which('officecli') or 'NOT_FOUND')
+CWD: C:\Users\rog\.config\opencode\skills\geo-practicum-report
+EXIT_CODE: 0
+--- STDOUT ---
+python-docx True
+officecli C:\Users\rog\AppData\Local\OfficeCLI\officecli.EXE
+
+--- STDERR ---
+

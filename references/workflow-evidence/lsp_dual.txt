@@ -1,0 +1,7 @@
+[Ruff LSP (ruff server)] CANARY diagnostics=2
+[Ruff LSP (ruff server)] LSP_SUMMARY files=32 diagnostics=0 missing_publish=0
+[Ruff LSP (ruff server)] VERDICT=PASS
+[Pyright LSP (pyright-langserver --stdio)] CANARY diagnostics=2
+[Pyright LSP (pyright-langserver --stdio)] LSP_SUMMARY files=32 diagnostics=0 missing_publish=0
+[Pyright LSP (pyright-langserver --stdio)] VERDICT=PASS
+DUAL_LSP_RESULT ruff_ok=True pyright_ok=True

@@ -1,0 +1,19 @@
+CMD: ['C:\\Users\\rog\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'scripts/report_cli.py', '--help']
+EXIT_CODE: 0
+
+usage: report_cli.py [-h] [--config CONFIG] [--student-name STUDENT_NAME]
+                     [--summary-min-cjk SUMMARY_MIN_CJK]
+                     [--summary-max-cjk SUMMARY_MAX_CJK]
+                     input_path
+
+Audit Markdown, plain-text and DOCX practicum reports.
+
+positional arguments:
+  input_path
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       JSON rule file; empty means defaults
+  --student-name STUDENT_NAME
+  --summary-min-cjk SUMMARY_MIN_CJK
+  --summary-max-cjk SUMMARY_MAX_CJK

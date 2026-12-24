@@ -1,0 +1,218 @@
+﻿FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+_________ test_f1a_tampered_closed_ledger_cannot_pass_body_or_verify __________
+
+tmp_path = WindowsPath('C:/Users/rog/AppData/Local/Temp/pytest-of-rog/pytest-555/test_f1a_tampered_closed_ledge0')
+
+    def test_f1a_tampered_closed_ledger_cannot_pass_body_or_verify(
+        tmp_path: Path,
+    ) -> None:
+        case = DOMAIN_CASES[0]
+        rdir, work = tmp_path / "rf1a", tmp_path / "wf1a"
+        default_init(rdir, work, case)
+        advance_until(rdir, work, case, "BODY_READY")
+        lpath = Path(
+            load_now(rdir)["stages"]["EVIDENCE_LEDGER"]["artifacts"]["evidence_ledger"][
+                "path"
+            ]
+        )
+        _tamper_json(
+            lpath,
+            lambda d: d.update({"promises": [], "items": [{"id": "x"}]}),
+        )
+>       assert verify_state(rdir) != []
+E       AssertionError: assert [] != []
+E        +  where [] = verify_state(WindowsPath('C:/Users/rog/AppData/Local/Temp/pytest-of-rog/pytest-555/test_f1a_tampered_closed_ledge0/rf1a'))
+
+tests\test_workflow_review_fixes.py:46: AssertionError
+__________ test_f1b_tampered_audit_result_blocks_delivery_and_verify __________
+
+tmp_path = WindowsPath('C:/Users/rog/AppData/Local/Temp/pytest-of-rog/pytest-555/test_f1b_tampered_audit_result0')
+
+    def test_f1b_tampered_audit_result_blocks_delivery_and_verify(
+        tmp_path: Path,
+    ) -> None:
+        case = DOMAIN_CASES[1]
+        rdir, work = tmp_path / "rf1b", tmp_path / "wf1b"
+        default_init(rdir, work, case)
+        advance_until(rdir, work, case, "DELIVERED")
+        sp = state_path(rdir)
+        good_sp = sp.read_bytes()
+        apath = Path(
+            load_now(rdir)["stages"]["DOCX_AUDIT"]["artifacts"]["audit_result"]["path"]
+        )
+        _tamper_json(
+            apath,
+            lambda d: d.update({"warnings": [], "exit_code": 0, "errors": []}),
+        )
+>       assert verify_state(rdir) != []
+E       AssertionError: assert [] != []
+E        +  where [] = verify_state(WindowsPath('C:/Users/rog/AppData/Local/Temp/pytest-of-rog/pytest-555/test_f1b_tampered_audit_result0/rf1b'))
+
+tests\test_workflow_review_fixes.py:68: AssertionError
+____________ test_f1c_hand_marked_passed_with_wrong_hash_rejected _____________
+
+tmp_path = WindowsPath('C:/Users/rog/AppData/Local/Temp/pytest-of-rog/pytest-555/test_f1c_hand_marked_passed_wi0')
+
+    def test_f1c_hand_marked_passed_with_wrong_hash_rejected(tmp_path: Path) -> None:
+        case = DOMAIN_CASES[2]
+        rdir, work = tmp_path / "rf1c", tmp_path / "wf1c"
+        default_init(rdir, work, case)
+        advance_until(rdir, work, case, "EVIDENCE_LEDGER")
+        decoy = work / "decoy.json"
+        decoy.write_text('{"fake": true}\n', encoding="utf-8")
+        sp = state_path(rdir)
+        data = json.loads(sp.read_text(encoding="utf-8"))
+        s2 = data["stages"]["EVIDENCE_LEDGER"]
+        s2["status"] = "passed"
+        s2["completed_at"] = "2026-12-24T00:00:00+00:00"
+        s2["artifacts"]["evidence_ledger"] = {
+            "path": str(decoy.resolve()),
+            "sha256": "0" * 64,
+        }
+        write_json(sp, data)
+        assert verify_state(rdir) != []
+>       with pytest.raises(WorkflowError):
+E       Failed: DID NOT RAISE <class 'workflow_spec.WorkflowError'>
+
+tests\test_workflow_review_fixes.py:113: Failed
+____ test_f2_render_entry_missing_role_gives_controlled_error_no_traceback ____
+
+tmp_path = WindowsPath('C:/Users/rog/AppData/Local/Temp/pytest-of-rog/pytest-555/test_f2_render_entry_missing_r0')
+
+    def test_f2_render_entry_missing_role_gives_controlled_error_no_traceback(
+        tmp_path: Path,
+    ) -> None:
+        case = DOMAIN_CASES[2]
+        rdir, work = tmp_path / "rf2", tmp_path / "wf2"
+        default_init(rdir, work, case)
+        state = advance_until(rdir, work, case, "VISUAL_PAGE_VERIFY")
+        opts = stage_kwargs(state, work, case)
+        ren_path = Path(dict(opts["artifacts"])["render_evidence"])
+        _tamper_json(
+            ren_path,
+            lambda d: d["pages"].append(
+                {
+                    "page_number": 99,
+                    "inspected": True,
+                    "observed_note": "extra entry without role",
+                    "image_path": d["pages"][0]["image_path"],
+                }
+            ),
+        )
+        with pytest.raises(WorkflowError) as exc_info:
+>           advance_workflow(opts)
+
+tests\test_workflow_review_fixes.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\workflow_engine.py:188: in advance_workflow
+    handler(ctx)
+scripts\workflow_gates_verify.py:152: in visual_pages_valid
+    stage["render_files"] = _collect_render_files(pages)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+pages = [{'image_path': 'C:\\Users\\rog\\AppData\\Local\\Temp\\pytest-of-rog\\pytest-555\\test_f2_render_entry_missing_r0\\wf2...missing_r0\\wf2\\render_cover.png', 'inspected': True, 'observed_note': 'extra entry without role', 'page_number': 99}]
+
+    def _collect_render_files(pages: list[JsonValue]) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for p in pages:
+            if not isinstance(p, dict):
+                fail("RENDER_PAGE_INVALID", "each page entry must be an object", 1)
+            pn = p.get("page_number")
+            if not isinstance(pn, int) or isinstance(pn, bool) or pn < 1:
+                fail("RENDER_PAGE_NUMBER_INVALID", "page_number must be integer >=1", 1)
+            if (
+                p.get("inspected") is not True
+                or not str(p.get("observed_note") or "").strip()
+            ):
+                fail(
+                    "RENDER_NOT_INSPECTED",
+                    "each page needs inspected=true and observed_note",
+                    1,
+                )
+            ip = Path(str(p.get("image_path") or ""))
+            if not ip.is_file() or ip.stat().st_size == 0:
+                fail("RENDER_IMAGE_MISSING", f"rendered page image missing: {ip}", 1)
+            out.append(
+                {
+>                   "role": p["role"],
+                    "page_number": pn,
+                    "image_path": str(ip.resolve()),
+                    "sha256": sha256_file(ip),
+                }
+            )
+E           KeyError: 'role'
+
+scripts\workflow_gates_verify.py:127: KeyError
+___________________ test_f3_user_wording_dead_flag_removed ____________________
+
+    def test_f3_user_wording_dead_flag_removed() -> None:
+        help_res = run_cli("advance", "--help")
+        assert help_res.returncode == 0
+>       assert "--user-wording" not in help_res.stdout
+E       AssertionError: assert '--user-wording' not in 'usage: work...N_EVIDENCE\n'
+E         
+E         '--user-wording' is contained here:
+E            REASON] [--user-wording]
+E                                          [--adjudicate-warnings ADJUDICATE_WARNINGS]
+E                                          [--artifact ARTIFACT] [--evidence EVIDENCE]
+E                                          [--human-evidence HUMAN_EVIDENCE]
+E           ...
+E         
+E         ...Full output truncated (11 lines hidden), use '-vv' to show
+
+tests\test_workflow_review_fixes.py:172: AssertionError
+__________ test_f4_resume_merge_source_drift_next_action_not_reopen ___________
+
+tmp_path = WindowsPath('C:/Users/rog/AppData/Local/Temp/pytest-of-rog/pytest-555/test_f4_resume_merge_source_dr0')
+
+    def test_f4_resume_merge_source_drift_next_action_not_reopen(
+        tmp_path: Path,
+    ) -> None:
+        case = DOMAIN_CASES[0]
+        work = tmp_path / "wmerge"
+        default_init(work / "s1", work / "b1", case)
+        s1 = advance_until(work / "s1", work / "b1", case)
+        default_init(work / "s2", work / "b2", case)
+        s2 = advance_until(work / "s2", work / "b2", case)
+        src1 = Path(s1["report_path"])
+        src2 = Path(s2["report_path"])
+        mdir = tmp_path / "mrun"
+        prof = {
+            "domain": case.domain,
+            "merge_items": [
+                {"path": str(src1), "sha256": s1["frozen"]["report_sha256"], "accepted": True},
+                {"path": str(src2), "sha256": s2["frozen"]["report_sha256"], "accepted": True},
+            ],
+        }
+        mprof = work / "merge_prof.json"
+        write_json(mprof, prof)
+        default_init(
+            mdir,
+            work / "bm",
+            case,
+            {"mode": "MERGE", "source_reports": [src1, src2], "prof": prof},
+        )
+        original_bytes = src1.read_bytes()
+        src1.write_bytes(original_bytes + b"\nchanged-source\n")
+        try:
+            receipt, info = resume_info(mdir)
+            assert info["drift_detected"] is True
+>           assert "reopen" not in info["next_action"].lower()
+E           AssertionError: assert 'reopen' not in '鍏堟樉寮?reopen 婕傜Щ鐩稿叧闃舵锛堝綋鍓嶇鎺ㄨ繘锛?
+E             
+E             'reopen' is contained here:
+E               鍏堟樉寮?reopen 婕傜Щ鐩稿叧闃舵锛堝綋鍓嶇鎺ㄨ繘锛?
+E             ?     ++++++
+
+tests\test_workflow_review_fixes.py:210: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_workflow_review_fixes.py::test_f1a_tampered_closed_ledger_cannot_pass_body_or_verify
+FAILED tests/test_workflow_review_fixes.py::test_f1b_tampered_audit_result_blocks_delivery_and_verify
+FAILED tests/test_workflow_review_fixes.py::test_f1c_hand_marked_passed_with_wrong_hash_rejected
+FAILED tests/test_workflow_review_fixes.py::test_f2_render_entry_missing_role_gives_controlled_error_no_traceback
+FAILED tests/test_workflow_review_fixes.py::test_f3_user_wording_dead_flag_removed
+FAILED tests/test_workflow_review_fixes.py::test_f4_resume_merge_source_drift_next_action_not_reopen
+6 failed in 2.51s
+
+EXIT_CODE=1

@@ -1,0 +1,20 @@
+RECORD_UNVERIFIED_CLAIM rc=0 claim=静态目录在渲染页不可见：look_at 在第1页未观察到目录条目/页码
+
+RECORD_UNVERIFIED_CLAIM rc=0 claim=封面行与图片图注仍为占位/缺图注：look_at 观察到封面占位词与无图注红块
+
+ADVANCE VISUAL_PAGE_VERIFY rc=0 out=ADVANCE_OK current_stage=DELIVERED err=
+
+ADVANCE DELIVERED rc=0 out=ADVANCE_OK current_stage=None verdict=CONDITIONAL err=
+
+POST_DELIVERY verify rc=0 out=VERIFY_OK stderr=
+
+POST_DELIVERY resume rc=0 len=122
+当前阶段: 已完成(10/10) | 模式: DRAFT
+漂移: 无
+下一步唯一动作: 核对交付清单后提交；修改须先 reopen
+禁越闸门: 流程已走完；改动须先显式reopen; 十阶段全强制禁跳级/n/a
+必需产物: 无（已生成交付清单）
+
+FINAL delivery_verdict=CONDITIONAL manifest_verdict=CONDITIONAL unresolved_count=2
+
+UNRESOLVED_ITEMS=["未核实最终断言: 静态目录在渲染页不可见：look_at 在第1页未观察到目录条目/页码", "未核实最终断言: 封面行与图片图注仍为占位/缺图注：look_at 观察到封面占位词与无图注红块"]

@@ -1,0 +1,5 @@
+CMD: ['C:\\Users\\rog\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', '-m', 'pytest', '-q']
+EXIT_CODE: 0
+
+............................................................             [100%]
+60 passed in 28.94s

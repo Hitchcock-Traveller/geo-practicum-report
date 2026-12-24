@@ -1,0 +1,4 @@
+CMD: ['C:\\Users\\rog\\.local\\bin\\ruff.exe', 'check', 'scripts', 'tests']
+EXIT_CODE: 0
+
+All checks passed!

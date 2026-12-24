@@ -1,0 +1,54 @@
+{
+  "verdict": "CONDITIONAL",
+  "mode": "DRAFT",
+  "report_path": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\report_dir\\水体反演报告.docx",
+  "report_sha256": "897a794c4373da5f674720190765d68720b0c495040f9249941ff909b6d46516",
+  "deliverables": [
+    {
+      "path": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\report_dir\\水体反演报告.docx",
+      "sha256": "897a794c4373da5f674720190765d68720b0c495040f9249941ff909b6d46516"
+    }
+  ],
+  "audit": {
+    "exit_code": 0,
+    "warnings_count": 1
+  },
+  "render_pages": [
+    {
+      "role": "cover",
+      "page_number": 1,
+      "image_path": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\rendered\\page-1.png",
+      "sha256": "55f71e9899f967b8df5308f7cbfd09edbc4cbe965cbb82eeb016e34e36970581"
+    },
+    {
+      "role": "toc",
+      "page_number": 1,
+      "image_path": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\rendered\\page-1.png",
+      "sha256": "55f71e9899f967b8df5308f7cbfd09edbc4cbe965cbb82eeb016e34e36970581"
+    },
+    {
+      "role": "figure_page",
+      "page_number": 1,
+      "image_path": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\rendered\\page-1.png",
+      "sha256": "55f71e9899f967b8df5308f7cbfd09edbc4cbe965cbb82eeb016e34e36970581"
+    },
+    {
+      "role": "last_page",
+      "page_number": 1,
+      "image_path": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\rendered\\page-1.png",
+      "sha256": "55f71e9899f967b8df5308f7cbfd09edbc4cbe965cbb82eeb016e34e36970581"
+    }
+  ],
+  "blockers": [],
+  "unresolved_items": [
+    "未核实最终断言: 静态目录在渲染页不可见：look_at 在第1页未观察到目录条目/页码",
+    "未核实最终断言: 封面行与图片图注仍为占位/缺图注：look_at 观察到封面占位词与无图注红块"
+  ],
+  "pointers": {
+    "state": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\report_dir\\.geo-report\\workflow.json",
+    "workflow_spec": "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\references\\workflow.v1.json",
+    "audit_result": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\report_dir\\.geo-report\\artifacts\\docx_audit_result.json",
+    "render_evidence": "C:\\Users\\rog\\AppData\\Local\\Temp\\opencode\\geo_wf_e2e_final_live\\run_1798107202\\work\\render_evidence_lookat.json"
+  },
+  "created_at": "2026-12-24T10:14:28.583789+00:00"
+}

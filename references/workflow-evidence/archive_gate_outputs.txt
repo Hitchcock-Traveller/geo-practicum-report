@@ -1,0 +1,65 @@
+=== STEP start ===
+EXIT_CODE=0
+STDOUT:
+[OK] tx_id=tx-20261224-geo-workflow-v1
+  mode      = Resource
+  triggers  = T1,T3,T4
+  必写路（verify 需全部 done/verified/n_a，且 L1>=1 行）:
+    - l1      [必写]  -> 可由本工具代写（sync）
+    - state   (可选)  -> 人工路，只校验 marker，禁止代写
+    - l2      [必写]  -> 人工路，只校验 marker，禁止代写
+    - l3      (可选)  -> 人工路，只校验 marker，禁止代写
+    - hot     (可选)  -> 人工路，只校验 marker，禁止代写
+    - kb      [必写]  -> 人工路，只校验 marker，禁止代写
+
+  下一步:
+    python "C:\Users\rog\.agents\bin\archive_gate.py" sync --tx-id tx-20261224-geo-workflow-v1 --l1-summary "<结论一句话>"
+    python "C:\Users\rog\.agents\bin\archive_gate.py" mark --tx-id tx-20261224-geo-workflow-v1 --target kb --status done|n/a --evidence "<证据>"
+    python "C:\Users\rog\.agents\bin\archive_gate.py" mark --tx-id tx-20261224-geo-workflow-v1 --target l2 --status done|n/a --evidence "<证据>"
+
+STDERR:
+
+
+=== STEP sync ===
+EXIT_CODE=0
+STDOUT:
+[OK] observation#1111 inserted (hash=e784ca651168967b, score=0.95, tier=stable)
+C:\Users\rog\.agents\memory\memory_write.py:73: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().isoformat()
+[OK] L1 已写: observation#1111
+  下一步：mark 其余必写路，然后 verify --tx-id tx-20261224-geo-workflow-v1
+
+STDERR:
+
+
+=== STEP mark_kb ===
+EXIT_CODE=0
+STDOUT:
+[OK] kb -> done（tx_id=tx-20261224-geo-workflow-v1）
+  注意：kb 是人工路，verify 会回查 marker/文件真实存在
+
+STDERR:
+
+
+=== STEP mark_l2 ===
+EXIT_CODE=0
+STDOUT:
+[OK] l2 -> n_a（tx_id=tx-20261224-geo-workflow-v1）
+  注意：l2 是人工路，verify 会回查 marker/文件真实存在
+
+STDERR:
+
+
+=== STEP verify ===
+EXIT_CODE=0
+STDOUT:
+[CHECK] tx_id=tx-20261224-geo-workflow-v1 mode=Resource title=geo-practicum-report 固定十阶段抗漂移工作流升级
+  OK   l1     observation#1111
+  OK   kb     C:\Users\rog\知识库\03 - Resources\AI与Agent\geo-practicum-report-通用实验实习报告skill.md
+  OK   l2     n/a
+  OK   consistency 跑了 1 个: fact_registry_check.py
+[OK] 必写路全部落地，可以宣称完成/已归档。
+     事件已关闭（tx_id=tx-20261224-geo-workflow-v1）
+
+STDERR:
+

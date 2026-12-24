@@ -1,0 +1,20 @@
+CMD: ['C:\\Users\\rog\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'scripts/workflow_cli.py', '--help']
+EXIT_CODE: 0
+
+usage: workflow_cli.py [-h]
+                       {init,resume,status,verify,advance,record,reopen} ...
+
+Anti-drift workflow CLI for geo/GIS/RS/surveying reports.
+
+positional arguments:
+  {init,resume,status,verify,advance,record,reopen}
+    init                Initialize workflow state
+    resume              Print <=400-char receipt
+    status              Status
+    verify              Verify
+    advance             Advance current stage
+    record              Record evidence/artifacts
+    reopen              Explicitly reopen stage
+
+options:
+  -h, --help            show this help message and exit

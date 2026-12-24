@@ -1,0 +1,5 @@
+CMD: ['C:\\Users\\rog\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', 'scripts/report_cli.py', 'D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\Full Process\\Experiment 1\\实验一实习报告.docx', '--config', 'C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\examples\\audit-config.example.json']
+EXIT_CODE: 0
+
+WARN SUMMARY_DIGITS_REVIEW: review whether these are result numbers
+METRICS: ReportMetrics(total_cjk=2032, summary_cjk=440, summary_paragraphs=3, figures=37)

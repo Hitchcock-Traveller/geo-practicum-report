@@ -1,0 +1,4 @@
+CMD: ['C:\\Users\\rog\\.local\\bin\\ruff.exe', 'format', '--check', 'scripts', 'tests']
+EXIT_CODE: 0
+
+32 files already formatted

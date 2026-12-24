@@ -1,0 +1,377 @@
+EXIT_CODE=0
+STDERR:
+[evidence-gate] 本次无证据块可查（不是通过）
+[handoff-gate] 本次无交接契约块可查（不是通过）
+[consistency-gate] OK: ['fact_registry_check.py']
+[deai-gate] SKIP: 无范围内稿件（2 份在范围外，fail-open 不阻断）
+
+STDOUT:
+{
+  "layers": [
+    {
+      "layer": 1,
+      "mechanical": {
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md": {
+          "status": "OK",
+          "size": 18591,
+          "lines": 179,
+          "checks": {
+            "has_frontmatter": true,
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": false
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\references\\workflow.v1.json": {
+          "status": "OK",
+          "size": 17388,
+          "lines": 310,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": false
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_cli.py": {
+          "status": "OK",
+          "size": 9669,
+          "lines": 273,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_engine.py": {
+          "status": "OK",
+          "size": 7367,
+          "lines": 221,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_evidence.py": {
+          "status": "OK",
+          "size": 3351,
+          "lines": 84,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_spec.py": {
+          "status": "OK",
+          "size": 7262,
+          "lines": 215,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_gates_body.py": {
+          "status": "OK",
+          "size": 8716,
+          "lines": 233,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_gates_verify.py": {
+          "status": "OK",
+          "size": 6826,
+          "lines": 185,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_deliver.py": {
+          "status": "OK",
+          "size": 7217,
+          "lines": 188,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_resume.py": {
+          "status": "OK",
+          "size": 3075,
+          "lines": 87,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_inspect.py": {
+          "status": "OK",
+          "size": 7645,
+          "lines": 212,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_review_fixes.py": {
+          "status": "OK",
+          "size": 8774,
+          "lines": 259,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": true
+        },
+        "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\STATE.md": {
+          "status": "OK",
+          "size": 54212,
+          "lines": 500,
+          "checks": {
+            "no_console_log": true,
+            "no_as_any": true
+          },
+          "warnings": [],
+          "ast_used": false
+        }
+      },
+      "pass": true
+    },
+    {
+      "layer": 2,
+      "implemented": true,
+      "behavior": {
+        "runs": [
+          {
+            "root": "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts",
+            "kind": "python",
+            "runner": null,
+            "command": null,
+            "cwd": null,
+            "evidence": [],
+            "evidence_count": 0,
+            "caveat": null,
+            "evidence_grade": "none",
+            "command_determined": false,
+            "status": "not_applicable",
+            "returncode": null,
+            "stdout_tail": "",
+            "stderr_tail": "",
+            "duration_sec": null,
+            "reason": "no python test file (test_*.py / *_test.py) under C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts within depth 3 — NO BEHAVIOR EVIDENCE for this path"
+          },
+          {
+            "root": "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests",
+            "kind": "python",
+            "runner": "pytest",
+            "command": [
+              "C:\\Users\\rog\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--no-header",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_report_audit.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_cli.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_domains.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_drift.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_gates.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_integrity.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_modes.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_review_fixes.py"
+            ],
+            "cwd": "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests",
+            "evidence": [
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_report_audit.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_cli.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_domains.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_drift.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_gates.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_integrity.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_modes.py",
+              "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_review_fixes.py"
+            ],
+            "evidence_count": 8,
+            "caveat": null,
+            "evidence_grade": "executed",
+            "command_determined": true,
+            "status": "ran",
+            "returncode": 0,
+            "stdout_tail": "............................................................             [100%]\n60 passed in 32.96s\n",
+            "stderr_tail": "",
+            "duration_sec": 36.375,
+            "reason": null
+          }
+        ],
+        "notes": [
+          "SKILL.md: no runnable behavior test for path type '.md' — documents and unknown types have no runtime behavior",
+          "workflow.v1.json: no runnable behavior test for path type '.json' — documents and unknown types have no runtime behavior",
+          "STATE.md: no runnable behavior test for path type '.md' — documents and unknown types have no runtime behavior"
+        ],
+        "kinds_detected": [
+          "python"
+        ],
+        "group_timeout_sec": 120,
+        "total_budget_sec": 120,
+        "elapsed_sec": 36.375,
+        "executed_tests": 1,
+        "passed_tests": 1,
+        "blocked_count": 0,
+        "failed_count": 0,
+        "no_evidence_count": 0
+      },
+      "pass": true,
+      "applicable": true,
+      "evidence_grade": "executed",
+      "reason": "1 path-group(s) ran the project's own test command and returned 0"
+    },
+    {
+      "layer": 3,
+      "implemented": true,
+      "independent_review": {
+        "review_artifact": "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\references\\workflow-independent-rereview-20261224.md",
+        "format": "text",
+        "bytes": 11971,
+        "parsed": false,
+        "referenced_paths": [
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\references\\workflow.v1.json",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_cli.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_engine.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_evidence.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_spec.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_gates_body.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_gates_verify.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_deliver.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_resume.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\scripts\\workflow_inspect.py",
+          "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\tests\\test_workflow_review_fixes.py"
+        ],
+        "unreferenced_paths": [
+          "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\STATE.md"
+        ],
+        "evidence": {
+          "artifact": "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\references\\workflow-independent-rereview-20261224.md",
+          "bytes": 11971,
+          "sha256": "663098c3d7d3a661"
+        }
+      },
+      "pass": true,
+      "reason": "review artifact workflow-independent-rereview-20261224.md exists, is well-formed (text, 11971 bytes) and references 12/13 reviewed path(s)"
+    }
+  ],
+  "overall_pass": true,
+  "has_warnings": false,
+  "flywheel_writes": [],
+  "session_check_lazy": {
+    "ran": false,
+    "reason": "今天已跑过"
+  },
+  "t1_gate": {
+    "status": "ok",
+    "last_gate_ts": "2026-12-24T18:22:29",
+    "t1_paths": [
+      "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md"
+    ],
+    "scanned": 378,
+    "drift": [],
+    "remedy": "python C:\\Users\\rog\\.agents\\bin\\archive_gate.py start --tx-id <id> -> sync -> mark -> verify"
+  },
+  "evidence_gate": {
+    "paths": [
+      "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md",
+      "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\STATE.md"
+    ],
+    "command": [
+      "C:\\Users\\rog\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\rog\\.agents\\bin\\evidence_gate.py",
+      "--quiet",
+      "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md",
+      "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\STATE.md"
+    ],
+    "returncode": 3,
+    "status": "no_evidence",
+    "blocking": false,
+    "stdout": "",
+    "stderr": "[SKIP] 2 个 markdown 中没有「围栏外」的证据块 —— 这次什么都没查（不是通过）。\n",
+    "reason": "本次无证据块可查（不是通过）"
+  },
+  "handoff_gate": {
+    "paths": [
+      "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md",
+      "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\STATE.md"
+    ],
+    "files": [
+      {
+        "path": "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md",
+        "returncode": 3,
+        "detail": "文件：C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md\n[SKIP] 没有围栏外、独立成行的交接契约块（exit 3，不算失败）"
+      },
+      {
+        "path": "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\STATE.md",
+        "returncode": 3,
+        "detail": "文件：D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\STATE.md\n[SKIP] 没有围栏外、独立成行的交接契约块（exit 3，不算失败）"
+      }
+    ],
+    "status": "no_contract",
+    "blocking": false,
+    "reason": "本次 Markdown 无交接契约块（不是通过）"
+  },
+  "consistency_gate": {
+    "status": "ok",
+    "reason": "无被监视文件",
+    "scripts": [
+      {
+        "script": "fact_registry_check.py",
+        "returncode": 0,
+        "detail": "state,prompt                       PASS\nmark_promotable    hot,state,prompt                       PASS\nline_479           hot,state,prompt                       PASS\ndachuang_2027_line hot,state                              PASS\ndachuang_2027_proj state                                  PASS\n\n结论：全部通过"
+      }
+    ],
+    "blocking": false,
+    "watch_hit": [
+      "STATE.md"
+    ]
+  },
+  "deai_delivery_gate": {
+    "status": "skipped",
+    "reason": "无范围内稿件（2 份在范围外，fail-open 不阻断）",
+    "blocking": false,
+    "applicable": true,
+    "in_scope": [],
+    "out_of_scope": [
+      {
+        "file": "C:\\Users\\rog\\.config\\opencode\\skills\\geo-practicum-report\\SKILL.md",
+        "why": "outside_roots",
+        "root": null
+      },
+      {
+        "file": "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\STATE.md",
+        "why": "outside_roots",
+        "root": null
+      }
+    ],
+    "results": [],
+    "legacy": [],
+    "warnings": []
+  }
+}

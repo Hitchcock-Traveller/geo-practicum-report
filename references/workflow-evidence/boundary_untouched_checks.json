@@ -1,0 +1,20 @@
+{
+  "original_4_files_untouched": {
+    "scripts/audit_config.py": true,
+    "scripts/report_audit.py": true,
+    "scripts/report_cli.py": true,
+    "tests/test_report_audit.py": true
+  },
+  "existing_reports_unchanged": {
+    "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\Full Process\\Experiment 1\\实验一实习报告.docx": true,
+    "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\Full Process\\Experiment 1\\报告稿\\实验一报告_v21_终稿.md": true,
+    "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\Full Process\\Experiment 2\\实验二实验报告.docx": true,
+    "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\Full Process\\Experiment 3\\实验三实验报告.docx": true,
+    "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\Full Process\\Experiment 4\\实验四实验报告.docx": true,
+    "D:\\遥感基础技能集训实习_2026~2027第一学期\\基础实习\\Full Process\\Experiment 5\\实验五实验报告.docx": true
+  },
+  "all_existing_reports_untouched": true,
+  "skill_md_lines": 179,
+  "no_stage_ids_in_skill_or_readme": true,
+  "no_new_envi_skill_created": true
+}

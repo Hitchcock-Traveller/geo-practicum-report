@@ -1,0 +1,32 @@
+INIT rc=0 report_exists_before=False out=INIT_OK mode=DRAFT stage=INTAKE_CONTRACT state=C:\Users\rog\AppData\Local\Temp\opencode\geo_wf_e2e_final_live\run_1798107202\report_dir\.geo-report\workflow.json err=
+
+RESUME initial rc=0 len=134
+当前阶段: INTAKE_CONTRACT (1/10) | 模式: DRAFT
+漂移: 无
+下一步唯一动作: 执行当前阶段工作备齐产物后 advance
+禁越闸门: 模式/模板/规矩锁定门(强制); 十阶段全强制禁跳级/n/a
+必需产物: intake_record
+
+DELIBERATE_SKIP to DELIVERED rc=1 err=ERROR STAGE_ORDER_VIOLATION: cannot jump to DELIVERED; current is INTAKE_CONTRACT current=INTAKE_CONTRACT
+
+ADVANCE INTAKE_CONTRACT rc=0 out=ADVANCE_OK current_stage=EVIDENCE_LEDGER err=
+
+ADVANCE EVIDENCE_LEDGER rc=0 out=ADVANCE_OK current_stage=TEMPLATE_BASELINE err=
+
+ADVANCE TEMPLATE_BASELINE rc=0 out=ADVANCE_OK current_stage=BODY_READY err=
+
+ADVANCE BODY_READY rc=0 out=ADVANCE_OK current_stage=DENSITY_FACT_REVISION err=
+
+ADVANCE DENSITY_FACT_REVISION rc=0 out=ADVANCE_OK current_stage=REVIEW_ADJUDICATION err=
+
+ADVANCE REVIEW_ADJUDICATION rc=0 out=ADVANCE_OK current_stage=SUMMARY_FROZEN err=
+
+BUILD_REPORT_AT_FREEZE -> C:\Users\rog\AppData\Local\Temp\opencode\geo_wf_e2e_final_live\run_1798107202\report_dir\水体反演报告.docx exists=True
+
+ADVANCE SUMMARY_FROZEN rc=0 out=ADVANCE_OK current_stage=DOCX_AUDIT err=
+
+TAMPERED_CLOSED_LEDGER verify rc=1 stderr=VERIFY_ISSUE: passed EVIDENCE_LEDGER artifact sha256 mismatch (tampered): evidence_ledger
+
+TAMPERED_CLOSED_LEDGER advance rc=1 stderr=ERROR PAST_ARTIFACT_INVALID: passed EVIDENCE_LEDGER artifact sha256 mismatch (tampered): evidence_ledger
+
+LEDGER_RESTORED verify rc=0 out=VERIFY_OK

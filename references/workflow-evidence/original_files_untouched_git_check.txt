@@ -1,0 +1,5 @@
+git status exit=0
+?? skills/geo-practicum-report/
+
+
+git diff on audit_config.py / report_audit.py / report_cli.py / test_report_audit.py stdout bytes=0 (0 = unchanged in git worktree)
