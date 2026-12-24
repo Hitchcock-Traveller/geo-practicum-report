@@ -1,0 +1,310 @@
+{
+  "schema": "geo-practicum-workflow",
+  "schema_version": 1,
+  "workflow_version": "1.0.0",
+  "workflow_id": "geo-practicum-report-fixed-10",
+  "description": "Single source of truth for the fixed ten-stage anti-drift report workflow. Mode overrides and machine_checks drive scripts; prose docs only point here.",
+  "profile_defaults": {
+    "delivery_count": 1,
+    "render_roles": ["cover", "toc", "figure_page", "last_page"],
+    "summary_must_be_last": true,
+    "check_heading_style": true,
+    "check_image_width": true,
+    "image_width_tolerance_emu": 0,
+    "toc_mode": "static",
+    "summary_min_cjk": null,
+    "summary_max_cjk": null,
+    "min_total_cjk": null,
+    "max_total_cjk": null
+  },
+  "modes": {
+    "DRAFT": {
+      "description": "New report from template and raw evidence; all ten stages execute in order.",
+      "mandatory_stages": [
+        "INTAKE_CONTRACT",
+        "EVIDENCE_LEDGER",
+        "TEMPLATE_BASELINE",
+        "BODY_READY",
+        "DENSITY_FACT_REVISION",
+        "REVIEW_ADJUDICATION",
+        "SUMMARY_FROZEN",
+        "DOCX_AUDIT",
+        "VISUAL_PAGE_VERIFY",
+        "DELIVERED"
+      ],
+      "na_allowed_stages": [],
+      "na_requires_freeze": false,
+      "merge_requires_sources": false,
+      "required_output_overrides": {},
+      "skip_policy": "All ten stages are mandatory; neither skipping nor n/a is permitted."
+    },
+    "REVIEW": {
+      "description": "Existing report review; all ten stages re-run, stages 2 and 3 re-verified, stage 4 outputs review revision.",
+      "mandatory_stages": [
+        "INTAKE_CONTRACT",
+        "EVIDENCE_LEDGER",
+        "TEMPLATE_BASELINE",
+        "BODY_READY",
+        "DENSITY_FACT_REVISION",
+        "REVIEW_ADJUDICATION",
+        "SUMMARY_FROZEN",
+        "DOCX_AUDIT",
+        "VISUAL_PAGE_VERIFY",
+        "DELIVERED"
+      ],
+      "na_allowed_stages": [],
+      "na_requires_freeze": false,
+      "merge_requires_sources": false,
+      "required_output_overrides": {
+        "BODY_READY": ["review_revision", "revision_notes"]
+      },
+      "skip_policy": "All ten stages are mandatory and must execute in this run; stage 4 produces review revision plus revision notes."
+    },
+    "FINALIZE": {
+      "description": "Content already accepted; body stages may be n/a only with frozen hashes and prior acceptance evidence.",
+      "mandatory_stages": [
+        "INTAKE_CONTRACT",
+        "DOCX_AUDIT",
+        "VISUAL_PAGE_VERIFY",
+        "DELIVERED"
+      ],
+      "na_allowed_stages": [
+        "EVIDENCE_LEDGER",
+        "TEMPLATE_BASELINE",
+        "BODY_READY",
+        "DENSITY_FACT_REVISION",
+        "REVIEW_ADJUDICATION",
+        "SUMMARY_FROZEN"
+      ],
+      "na_requires_freeze": true,
+      "merge_requires_sources": false,
+      "required_output_overrides": {},
+      "skip_policy": "Body stages 2-7 may be n/a only with reason, evidence, frozen hashes and prior acceptance evidence; INTAKE_CONTRACT, DOCX_AUDIT, VISUAL_PAGE_VERIFY, DELIVERED are mandatory."
+    },
+    "MERGE": {
+      "description": "Merge individually accepted or hash-frozen reports; recalculate all static TOCs after merge.",
+      "mandatory_stages": [
+        "INTAKE_CONTRACT",
+        "VISUAL_PAGE_VERIFY",
+        "DELIVERED"
+      ],
+      "na_allowed_stages": [
+        "EVIDENCE_LEDGER",
+        "TEMPLATE_BASELINE",
+        "BODY_READY",
+        "DENSITY_FACT_REVISION",
+        "REVIEW_ADJUDICATION",
+        "SUMMARY_FROZEN",
+        "DOCX_AUDIT"
+      ],
+      "na_requires_freeze": false,
+      "merge_requires_sources": true,
+      "required_output_overrides": {
+        "VISUAL_PAGE_VERIFY": ["render_evidence", "toc_recalc"]
+      },
+      "skip_policy": "Each source report needs accepted state or a matching frozen hash; INTAKE_CONTRACT, VISUAL_PAGE_VERIFY, DELIVERED are mandatory; stage 9 requires recalculated TOC evidence."
+    }
+  },
+  "stages": [
+    {
+      "id": "INTAKE_CONTRACT",
+      "order": 1,
+      "name": "Intake and rule contract",
+      "goal": "Identify DRAFT/REVIEW/FINALIZE/MERGE mode and lock current teacher template, latest user rules, report domain, software and data types, input evidence and delivery scope.",
+      "required_inputs": ["mode", "profile", "report target path", "template or explicit no-template choice", "user rules and scope notes", "evidence files"],
+      "required_outputs": ["intake_record"],
+      "pass_conditions": [
+        "intake_record.json parses and its mode equals state mode",
+        "domain and software are non-empty and consistent with profile when profile specifies them",
+        "delivery_scope and rules_sources are non-empty",
+        "at least one valid evidence file is attached to this stage",
+        "in MERGE every source report is accepted or hash-frozen and source hashes match"
+      ],
+      "machine_checks": ["artifacts_exist", "stage_evidence_valid", "intake_record_valid", "merge_sources_valid"],
+      "auto_artifacts": {},
+      "na_condition": "Never n/a in any mode.",
+      "gate_label": "模式/模板/规矩锁定门(强制)",
+      "source_basis": ["复盘文档 §九.1", "复盘文档 §二.1 与 §八 用户裁决层", "规矩清单 A4-A5", "STATE 交作业要求与 v11 用户取舍记录"]
+    },
+    {
+      "id": "EVIDENCE_LEDGER",
+      "order": 2,
+      "name": "Evidence ledger and promise list",
+      "goal": "Build an evidence ledger marking source and status for every operation, number, figure and conclusion, and turn objectives and content into a result promise list.",
+      "required_inputs": ["original data outputs and screenshots", "process records", "objectives and content text", "source status labels"],
+      "required_outputs": ["evidence_ledger"],
+      "pass_conditions": [
+        "evidence_ledger.json has non-empty items and promises lists",
+        "every item has id, statement, source and status in VERIFIED/INFERRED/UNKNOWN/USER_WORDING",
+        "every UNKNOWN item has a non-empty disposition",
+        "every promise has non-empty id and text",
+        "at least one evidence file is attached and hash-verified"
+      ],
+      "machine_checks": ["artifacts_exist", "stage_evidence_valid", "ledger_valid"],
+      "auto_artifacts": {},
+      "na_condition": "n/a only in FINALIZE or MERGE under their mode skip rules; mandatory in DRAFT and REVIEW (must be re-verified in REVIEW).",
+      "gate_label": "证据来源与承诺清单门",
+      "source_basis": ["复盘文档 §九.2-3", "复盘文档 阶段B 证据纠错与空间分布承诺兑现", "规矩清单 D8-D9", "evidence-and-content.md"]
+    },
+    {
+      "id": "TEMPLATE_BASELINE",
+      "order": 3,
+      "name": "Template baseline measurement",
+      "goal": "Measure the current template's headings, styles, numbering, fonts, image width, lengths, summary paragraphs/length and TOC form into this report's baseline, never inheriting another report's parameters.",
+      "required_inputs": ["current template DOCX or explicit no-template flag", "profile overrides"],
+      "required_outputs": ["template_baseline"],
+      "pass_conditions": [
+        "template_baseline.json records template_sha256 matching current template (or no_template=true when no template)",
+        "headings and summary_paragraphs match machine re-measurement of the current template",
+        "toc_mode is static or field and layout dict is non-empty",
+        "when no template exists, layout_pending_confirmation is true"
+      ],
+      "machine_checks": ["artifacts_exist", "template_baseline_valid"],
+      "auto_artifacts": {},
+      "na_condition": "n/a only in FINALIZE or MERGE under their mode skip rules; mandatory and re-verified in REVIEW.",
+      "gate_label": "当次模板实测门(禁继承旧数值)",
+      "source_basis": ["复盘文档 §三 阶段C 实测模板与 C0 说明段反例", "复盘文档 §八 当次模板实测层", "规矩清单 A1-A6 与 C0 说明段", "复盘文档 §九.4"]
+    },
+    {
+      "id": "BODY_READY",
+      "order": 4,
+      "name": "Body draft or minimal review revision",
+      "goal": "Draft body per current template or minimally revise an existing report so every promise in the commitment list is fulfilled; in REVIEW preserve structure and change only verified issues.",
+      "required_inputs": ["evidence ledger and promise list", "template baseline", "verified facts and screenshots"],
+      "required_outputs": ["body_report"],
+      "pass_conditions": [
+        "required body artifact files exist and are non-empty",
+        "stage 2 evidence_ledger.json stays byte-identical after stage 2 passes; promise fulfillment status updates are supplied on stage 4 via optional ledger_fulfillment artifact (or directly on an already-fulfilled stage 2 ledger)",
+        "ledger_fulfillment when supplied has non-empty items and promises, valid item fields, and exact same promise id->text mapping as stage 2",
+        "every promise has status fulfilled and a non-empty report_location",
+        "every non-empty promise keyword physically appears in the body text",
+        "in REVIEW required outputs are review_revision and non-empty revision_notes"
+      ],
+      "machine_checks": ["artifacts_exist", "promises_fulfilled"],
+      "auto_artifacts": {},
+      "na_condition": "n/a only in FINALIZE or MERGE under their mode skip rules; REVIEW requires review_revision and revision_notes.",
+      "gate_label": "目标承诺逐项兑现门",
+      "source_basis": ["复盘文档 阶段A v4-v5 模板结构化", "复盘文档 阶段B 空间分布承诺漏写后补", "复盘文档 §九.5 与 REVIEW 最小修订", "规矩清单 C2-C6"]
+    },
+    {
+      "id": "DENSITY_FACT_REVISION",
+      "order": 5,
+      "name": "Density and factual revision",
+      "goal": "Apply the v12-to-v15 lesson: retract parameters already shown in screenshots, rework logs and sourceless content while keeping method-relevant anomalies, corrections and key results; never fabricate one-pass success.",
+      "required_inputs": ["complete body draft", "screenshots for overlap check", "evidence ledger", "template length baseline"],
+      "required_outputs": ["revised_body", "density_review"],
+      "pass_conditions": [
+        "revised_body and density_review exist and are non-empty",
+        "density_review.reviewed is true and fabricated_success is false",
+        "removed_sourceless, removed_rework_or_screenshot_redundancy and retained_method_anomalies are lists",
+        "unresolved_sourceless is an empty list",
+        "optional profile min_total_cjk and max_total_cjk bounds hold"
+      ],
+      "machine_checks": ["artifacts_exist", "density_review_valid", "length_bounds_valid"],
+      "auto_artifacts": {},
+      "na_condition": "n/a only in FINALIZE or MERGE under their mode skip rules.",
+      "gate_label": "详略与无来源收回门",
+      "source_basis": ["复盘文档 阶段B v12 膨胀与 阶段C v13-v15 压缩", "复盘文档 §五 必须保留与应该收回", "规矩清单 C0(说明段非普适倍数), C1, C7, C8, D8, D9, D13", "复盘文档 §九.5-6"]
+    },
+    {
+      "id": "REVIEW_ADJUDICATION",
+      "order": 6,
+      "name": "Review adjudication and over-deletion check",
+      "goal": "Aggregate mechanical scans, external model reviews and user opinions classified by fact, evidence, coverage, density and pure style; modify only verified or user-accepted items and check for over-deletion.",
+      "required_inputs": ["revised body", "mechanical scan findings", "external review notes (optional)", "user opinions", "evidence ledger"],
+      "required_outputs": ["adjudication"],
+      "pass_conditions": [
+        "adjudication.json categories contains all five keys fact, evidence, coverage, density, style as lists",
+        "every item has non-empty issue and decision in accept/reject/defer_user",
+        "accepted fact/evidence/coverage/density items carry non-empty evidence_ref; accepted style items carry verified_by=user",
+        "over_deletion_checked is true, over_deleted is false and coverage_intact is true"
+      ],
+      "machine_checks": ["artifacts_exist", "adjudication_valid"],
+      "auto_artifacts": {},
+      "na_condition": "n/a only in FINALIZE or MERGE under their mode skip rules.",
+      "gate_label": "审稿核实与防删过头门",
+      "source_basis": ["复盘文档 §六 外部审稿的正确位置", "复盘文档 阶段C v15 与 阶段D v16 防御句教训", "规矩清单 D10", "复盘文档 §九.8 审稿部分"]
+    },
+    {
+      "id": "SUMMARY_FROZEN",
+      "order": 7,
+      "name": "Macro summary and user wording freeze",
+      "goal": "Write macro summary per template (default three ascending paragraphs, no result numbers or pit details, no deleting justified significance) and freeze user-final wording verbatim with hashes.",
+      "required_inputs": ["revised body and adjudication", "profile or template summary rules", "user-final wording file when supplied", "target report file"],
+      "required_outputs": ["summary_text"],
+      "pass_conditions": [
+        "summary_text block count equals effective summary_paragraphs",
+        "summary CJK length satisfies profile bounds when configured",
+        "target report exists and report_audit finds summary with expected paragraph count",
+        "normalized summary_text appears verbatim inside report text",
+        "frozen summary, user text file and report hashes are recorded"
+      ],
+      "machine_checks": ["artifacts_exist", "report_exists", "summary_frozen_valid"],
+      "auto_artifacts": {},
+      "na_condition": "n/a only in FINALIZE (with summary hash and acceptance evidence) or MERGE; never n/a in DRAFT/REVIEW.",
+      "gate_label": "总结原样冻结门(冻后改动即漂移)",
+      "source_basis": ["复盘文档 阶段D-F v14-v21 总结演变", "复盘文档 §四 总结演变表与可迁移结论", "规矩清单 D2, D5, D11, D12, D13, D15", "STATE v21 用户亲笔定稿只核对不改写"]
+    },
+    {
+      "id": "DOCX_AUDIT",
+      "order": 8,
+      "name": "Actual DOCX mechanical audit",
+      "goal": "Generate or inspect the actual DOCX and verify required headings, summary paragraphs and final sentence, styles/numbering/image width, banned items and filename via profile-configured checks reusing report_audit.",
+      "required_inputs": ["frozen report DOCX", "profile audit rules", "template baseline styles and widths"],
+      "required_outputs": ["report_docx"],
+      "auto_artifacts": {"report_docx": "report_path"},
+      "pass_conditions": [
+        "report_path is an existing non-empty .docx",
+        "report_audit.audit_document returns exit_code 0 (warnings stay warnings and are recorded)",
+        "last non-empty paragraph matches summary end when summary_must_be_last is true",
+        "configured heading style, image width, body font size, numbering count, figure count and filename checks pass",
+        "audit_result.json is saved under .geo-report/artifacts with findings and metrics"
+      ],
+      "machine_checks": ["artifacts_exist", "docx_audit_valid"],
+      "na_condition": "Never n/a in DRAFT/REVIEW/FINALIZE; n/a in MERGE only with reason and evidence.",
+      "gate_label": "实际DOCX审计硬错误禁过门",
+      "source_basis": ["复盘文档 阶段E v19 标题空行致总结丢失假绿灯", "规矩清单 D14", "复盘文档 §七 机械检查适合证明什么", "复盘文档 §九.9"]
+    },
+    {
+      "id": "VISUAL_PAGE_VERIFY",
+      "order": 9,
+      "name": "Rendered page and pagination verification",
+      "goal": "Render and inspect cover, TOC, representative figure pages and last page without trusting renderer total pages; static TOC pages ultimately confirmed by Word actual pages and user; in MERGE recalculate all static TOCs.",
+      "required_inputs": ["audited DOCX", "rendered page image files", "visual inspection notes", "human Word pagination evidence for static TOC"],
+      "required_outputs": ["render_evidence"],
+      "auto_artifacts": {},
+      "pass_conditions": [
+        "report DOCX exists and render_evidence.json parses",
+        "pages cover every role in profile render_roles",
+        "each page entry has page_number>=1, inspected=true, non-empty observed_note and an existing non-empty image_path",
+        "for static TOC at least one valid word_pagination human evidence file is recorded",
+        "in MERGE toc_recalc.json has recalculated=true and non-empty pages list"
+      ],
+      "machine_checks": ["artifacts_exist", "visual_pages_valid"],
+      "na_condition": "Never n/a in any mode (mandatory in FINALIZE and MERGE as well as DRAFT and REVIEW).",
+      "gate_label": "逐页渲染与Word页码门(不信自报总页数)",
+      "source_basis": ["复盘文档 阶段E v19 漏末页误填 22 与 v20 改回实例", "复盘文档 §七 必须保留的人工闭环", "STATE v20 页码更正与 v21 渲染确认", "复盘文档 §九.9-10"]
+    },
+    {
+      "id": "DELIVERED",
+      "order": 10,
+      "name": "Delivery manifest and verdict",
+      "goal": "Persist only real deliverables, verification evidence, unresolved items and delivery pointers; return PASS only when complete, otherwise CONDITIONAL or BLOCKED.",
+      "required_inputs": ["passed prior gates", "frozen hashes still matching", "real deliverable files", "audit result and render evidence", "explicit human user acceptance evidence"],
+      "required_outputs": ["report_docx"],
+      "auto_artifacts": {"report_docx": "report_path"},
+      "pass_conditions": [
+        "DOCX_AUDIT passed with exit_code 0 and summary exists",
+        "frozen hashes still match and visual pages verification is passed",
+        "existing non-empty deliverables count >= profile delivery_count and filenames comply",
+        "hard errors, missing summary or unchecked rendering never yield PASS (stage blocked)",
+        "unverified final claims, unadjudicated warnings, unconfirmed template-free layout or missing user acceptance yield CONDITIONAL; otherwise PASS",
+        "delivery_manifest.json written with only existing verified paths"
+      ],
+      "machine_checks": ["artifacts_exist", "delivered_valid"],
+      "na_condition": "Never n/a in any mode.",
+      "gate_label": "交付判定门(非全绿只准CONDITIONAL/BLOCKED)",
+      "source_basis": ["复盘文档 §七 扫描零命中不等于可交付", "复盘文档 §十一 最终结论（任一环节越权的教训）", "复盘文档 §九.10 用户终审与合并重排", "merge-and-handoff.md"]
+    }
+  ]
+}
